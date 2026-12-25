@@ -43,7 +43,7 @@
 
 **方式 A：家里电脑，同一个 Wi-Fi（最简单，适合先试）**
 
-1. 在本页上方点绿色的 **Code** 按钮 →「Download ZIP」，下载后解压，双击 `start_windows.bat`（Mac/Linux 运行 `./start_mac_linux.sh`）。
+1. 在本页上方点绿色的 **Code** 按钮 →「Download ZIP」，下载后解压，双击 `start_windows.bat`（Mac/Linux 运行 `sh start_mac_linux.sh`）。
 2. 窗口里会显示类似 `http://192.168.1.23:8080` 的地址。
 3. 家人的手机连同一个 Wi-Fi，用浏览器打开这个地址。
 4. 在一部手机上点 ⚙️ →「开一个全家共用的清单」→「邀请家人」，把链接发到家庭群。
