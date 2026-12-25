@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2f7d32">
+  <meta name="description" content="Family grocery list: say it once, every phone sees it. 全家买菜清单：说一句就记上，全家手机都看得到。">
+  <title>全家买菜清单 · Family Grocery List</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1 id="title">全家买菜清单</h1>
+    <button id="btnRead" class="icon" aria-label="读给我听" title="读给我听">🔊</button>
+    <button id="btnSettings" class="icon" aria-label="设置" title="设置">⚙️</button>
+  </header>
+  <div id="status" class="status" role="status" aria-live="polite"><span class="dot"></span><span id="statusText"></span></div>
+
+  <section class="entry">
+    <form id="addForm" autocomplete="off">
+      <input id="input" type="text" enterkeyhint="done" aria-label="add">
+      <button id="btnAdd" type="submit" class="primary">加上</button>
+    </form>
+    <button id="btnMic" class="mic" type="button" aria-pressed="false"><span class="mic-icon" aria-hidden="true">🎤</span><span id="micLabel">按住说话</span></button>
+    <div id="chipsWrap" class="chips-wrap" hidden>
+      <div id="chipsTitle" class="small-title"></div>
+      <div id="chips" class="chips"></div>
+    </div>
+  </section>
+
+  <main>
+    <div id="remaining" class="remaining"></div>
+    <div id="list"></div>
+    <p id="empty" class="empty" hidden></p>
+    <details id="boughtBox" class="bought" hidden>
+      <summary><span id="boughtTitle"></span> <span id="boughtCount" class="count"></span></summary>
+      <ul id="boughtList" class="items"></ul>
+      <button id="btnClear" class="secondary wide"></button>
+    </details>
+  </main>
+
+  <div id="toast" class="toast" role="alert" hidden><span id="toastText"></span><button id="toastUndo" class="link" hidden></button></div>
+
+  <!-- edit item -->
+  <dialog id="dlgEdit">
+    <form method="dialog" id="editForm">
+      <h2 id="editTitle"></h2>
+      <label><span id="lblName"></span><input id="editName" maxlength="120" required></label>
+      <label><span id="lblQty"></span><input id="editQty" maxlength="40"></label>
+      <label><span id="lblCat"></span><select id="editCat"></select></label>
+      <div class="row">
+        <button id="editDelete" type="button" class="danger"></button>
+        <span class="grow"></span>
+        <button id="editCancel" type="button" class="secondary"></button>
+        <button id="editSave" type="submit" class="primary"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- settings -->
+  <dialog id="dlgSettings">
+    <form method="dialog" id="setForm">
+      <h2 id="setTitle"></h2>
+      <label><span id="lblLang"></span><select id="setLang"></select></label>
+      <label class="check"><input type="checkbox" id="setBig"> <span id="lblBig"></span></label>
+      <label><span id="lblMe"></span><input id="setMe" maxlength="30"></label>
+      <hr>
+      <div id="familyLocal">
+        <p id="familyHint" class="hint"></p>
+        <button id="btnCreate" type="button" class="primary wide"></button>
+        <label><span id="lblJoin"></span>
+          <span class="row"><input id="joinCode" maxlength="32" autocapitalize="off" spellcheck="false"><button id="btnJoin" type="button" class="secondary"></button></span>
+        </label>
+      </div>
+      <div id="familyShared" hidden>
+        <p><span id="lblCode"></span> <strong id="codeShow" class="code"></strong></p>
+        <button id="btnInvite" type="button" class="primary wide"></button>
+        <button id="btnLeave" type="button" class="secondary wide"></button>
+      </div>
+      <details class="advanced">
+        <summary>Server · 服务器</summary>
+        <label>URL<input id="setServer" placeholder="https://example.com" inputmode="url" spellcheck="false"></label>
+        <label>Family password · 家庭密码<input id="setPw" type="password" autocomplete="off"></label>
+      </details>
+      <div class="row"><span class="grow"></span><button id="setDone" class="primary">OK</button></div>
+    </form>
+  </dialog>
+
+  <script src="i18n.js"></script>
+  <script src="parser.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
