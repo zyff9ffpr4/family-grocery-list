@@ -1,0 +1,8 @@
+services:
+  grocery:
+    build: .
+    restart: unless-stopped
+    ports: ["8080:8080"]
+    volumes: ["./data:/data"]
+    environment:
+      - FAMILY_PASSWORD=   # optional / 可选：家庭密码

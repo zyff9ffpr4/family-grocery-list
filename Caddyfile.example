@@ -1,0 +1,6 @@
+# Free automatic HTTPS (needed for the voice button and "add to home screen").
+# 自动申请免费 HTTPS 证书（语音按钮和“添加到桌面”需要 HTTPS）。
+# Replace the domain with yours / 把域名换成你自己的：
+grocery.example.com {
+    reverse_proxy 127.0.0.1:8080
+}

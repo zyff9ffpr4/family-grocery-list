@@ -1,0 +1,15 @@
+{
+  "name": "family-grocery-list",
+  "version": "0.1.0",
+  "description": "Say it once, every phone in the family sees it. Voice-first shared grocery list in 20 languages. Zero-dependency Node server + offline PWA.",
+  "license": "MIT",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/parser.test.js test/server.test.js",
+    "test:e2e": "node test/e2e.jsdom.js"
+  },
+  "engines": { "node": ">=18" },
+  "keywords": ["grocery", "shopping-list", "pwa", "voice", "family", "self-hosted", "multilingual", "elderly"],
+  "devDependencies": { "jsdom": "^26.0.0" }
+}
